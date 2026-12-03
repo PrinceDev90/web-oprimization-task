@@ -1,0 +1,46 @@
+
+
+
+<div class="modal-overlay" (click)="onCancel()">
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ this.editData.id ? 'Edit Task' : 'Add New Task' }}</h3>
+      <button type="button" class="close-btn" (click)="onCancel()">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label>Task Name</label>
+      <input type="text" formControlName="todo" placeholder="Enter task name" />
+    </div>
+
+    <div class="form-group">
+      <label>Due Date</label>
+      <input type="date" formControlName="dueDate" min="{{ today }}" />
+    </div>
+
+    <div class="form-group">
+        <label>Priority</label>
+        <select formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+    </div>
+
+    
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="completed" />
+        Completed
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn-save" [disabled]="taskForm.invalid">
+        {{ this.editData.id ? 'Update Task' : 'Save Task' }}
+      </button>
+    </div>
+  </form>
+</div>

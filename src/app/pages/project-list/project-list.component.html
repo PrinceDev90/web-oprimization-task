@@ -1,0 +1,16 @@
+<h1 *ngIf="isProjectListFetching">Loading Projects...</h1>
+
+<ng-container *ngIf="!isProjectListFetching && projectList.length === 0">
+  <h1>No Projects Found</h1>
+</ng-container>
+<div class="list-wrapper" *ngIf="!isProjectListFetching && projectList.length > 0">
+  <div *ngFor="let project of projectList" class="list-item">
+    <div class="list-item-content" (click)="navigateToProject(project.userId)">
+      <h3>Project User - {{ project.userId }}</h3>
+      <p>Total Task - {{ project.total }}</p>
+      <br>
+      <p> <span class="text-green">{{ project.percentage }}%</span> Task Completed</p>
+      <p> <span class="text-green">{{ project.completed }}/{{ project.total }}</span> Task Completed</p>
+    </div>
+  </div>
+</div>

@@ -10,6 +10,7 @@ import { ProjectListComponent } from './pages/project-list/project-list.componen
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { TaskFormComponent } from './shared/task-form/task-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
@@ -27,6 +28,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     HttpClientModule,
     BrowserAnimationsModule,
     MatTableModule,
+    MatPaginatorModule,
     ReactiveFormsModule
   ],
   providers: [],

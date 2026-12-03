@@ -17,7 +17,7 @@ export class ProjectListComponent {
     this.getAllProjects();
   }
 
-  projectList: any[] = [];
+  projectList: { userId: number, total: number, completed: number, percentage: number }[] = [];
 
   getAllProjects() {
     this.isProjectListFetching = true;
@@ -27,8 +27,8 @@ export class ProjectListComponent {
           if (response && response.todos) {
 
             this.isProjectListFetching = false;
-            const groupedProjects = new Map<number, any>();
-
+            const groupedProjects = new Map<number, { userId: number, total: number, completed: number, percentage: number }>();
+            
             response.todos.forEach((todo: any) => {
 
               if (!groupedProjects.has(todo.userId)) {
@@ -41,7 +41,7 @@ export class ProjectListComponent {
                 });
               }
 
-              const userSummary = groupedProjects.get(todo.userId);
+              const userSummary = groupedProjects.get(todo.userId)!;
 
               userSummary.total += 1;
 

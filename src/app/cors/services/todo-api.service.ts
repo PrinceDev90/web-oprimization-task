@@ -3,6 +3,20 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
+export interface projectSummary {
+  id: number;
+  userId: number;
+  completed: boolean;
+}
+
+export interface UserTodosResponse {
+  todos: any[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
+
 @Injectable({
   providedIn: 'root'
 })
@@ -14,12 +28,14 @@ export class TodoApiService {
     private http: HttpClient,
   ) { }
 
-  getProjects():Observable<any> {
-    return this.http.get(`${this.API_URL}/todos?limit=0&select=userId,completed`);
+  getProjects():Observable<projectSummary[]> {
+    return this.http.get<projectSummary[]>(`${this.API_URL}/todos?limit=0&select=userId,completed`);
   }
 
-  fetchUserTodos(userId: number):Observable<any> {
-    return this.http.get(`${this.API_URL}/todos/user/${userId}?limit=100&skip=0`);
+  fetchUserTodos(userId: number, limit: number, skip: number):Observable<UserTodosResponse> {
+    return this.http.get<UserTodosResponse>(
+      `${this.API_URL}/todos/user/${userId}?limit=${limit}&skip=${skip}`
+    );
   }
 
   deleteTodo(todoId: number):Observable<any> {

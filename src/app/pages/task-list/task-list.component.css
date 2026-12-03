@@ -47,6 +47,16 @@
   background: #fff;
 }
 
+.task-fetch-message {
+  margin: 0;
+  padding: 12px 18px;
+  color: #64748b;
+}
+
+.task-fetch-message--error {
+  color: #b91c1c;
+}
+
 .task-table {
   width: 100%;
   min-width: 620px;

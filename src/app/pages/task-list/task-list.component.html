@@ -10,10 +10,12 @@
   </header>
 
   <div class="task-table-shell">
+    <p class="task-fetch-message" *ngIf="isFetchingTodos">Loading tasks...</p>
+    <p class="task-fetch-message task-fetch-message--error" *ngIf="fetchError">{{ fetchError }}</p>
     <table mat-table [dataSource]="UserTodos" class="task-table">
       <ng-container matColumnDef="SrNo">
         <th mat-header-cell *matHeaderCellDef>No.</th>
-        <td mat-cell *matCellDef="let element; index as i">{{ i + 1 }}</td>
+        <td mat-cell *matCellDef="let element; index as i">{{ pageIndex * pageSize + i + 1 }}</td>
       </ng-container>
 
       <ng-container matColumnDef="todo">
@@ -52,10 +54,19 @@
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
       <tr class="task-empty-row" *matNoDataRow>
-        <td colspan="4">No tasks yet. Add a task to get started.</td>
+        <td colspan="4">{{ fetchError ? 'Tasks could not be loaded.' : 'No tasks yet. Add a task to get started.' }}</td>
       </tr>
     </table>
   </div>
+  <mat-paginator
+    [length]="totalTodos"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [disabled]="isFetchingTodos"
+    (page)="onPageChange($event)"
+    aria-label="Select task page">
+  </mat-paginator>
 </main>
 
 <app-task-form

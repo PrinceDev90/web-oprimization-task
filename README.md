@@ -2,9 +2,28 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.1.
 
-## Development server
+## Run the project
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### Prerequisites
+
+- Node.js 16.14.x or 18.10.x (supported by this Angular 16 project)
+- Angular 16.2.1 (the project uses Angular 16; no global Angular CLI installation is needed)
+
+### Steps
+
+1. Install the project dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run start
+   ```
+
+3. Open [http://localhost:4200/](http://localhost:4200/) in your browser. The application reloads automatically when source files change.
 
 ## Code scaffolding
 
